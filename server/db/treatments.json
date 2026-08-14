@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "Hair",
+    "durationInMinutes": 60,
+    "image": {
+      "fileName": "hair.jpg",
+      "authorName": "Mariolh",
+      "authorLink": "https://pixabay.com/users/mariolh-62451/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=567021",
+      "platformName": "Pixabay",
+      "platformLink": "https://pixabay.com/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=567021"
+    },
+    "description": "Revive, nourish, and strengthen your hair with our luxurious treatment, designed to restore softness, shine, and healthy-looking hair from root to tip."
+  },
+  {
+    "id": 2,
+    "name": "Eyebrows & Eyelashes",
+    "durationInMinutes": 30,
+    "image": {
+      "fileName": "manicure.jpg",
+      "authorName": "engin akyurt",
+      "authorLink": "https://unsplash.com/@enginakyurt?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText",
+      "platformName": "Unsplash",
+      "platformLink": "https://unsplash.com/"
+    },
+    "description": "Enhance your natural beauty with perfectly shaped brows and beautifully defined lashes for a fresh, polished, and effortless look."
+  },
+  {
+    "id": 3,
+    "name": "Manicure & Pedicure",
+    "durationInMinutes": 15,
+    "image": {
+      "fileName": "eyebrows.jpg",
+      "authorName": "Monfocus",
+      "authorLink": "https://pixabay.com/users/monfocus-2516394/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=5475880",
+      "platformName": "Pixabay",
+      "platformLink": "https://pixabay.com/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=image&amp;utm_content=5475880"
+    },
+    "description": "Treat your hands and feet to a relaxing manicure and pedicure, leaving your nails beautifully shaped, polished, and your skin soft and refreshed."
+  }
+]
