@@ -1,4 +1,4 @@
-import { Appointment } from "@shared/types";
+import { IAppointment } from "@shared/types";
 
 import { axiosInstance } from "@/axiosInstance";
 import { useCustomToast } from "@/components/app/hooks/useCustomToast";
@@ -16,7 +16,7 @@ export function useCancelAppointment() {
   const toast = useCustomToast();
 
   // TODO: replace with mutate function
-  return (appointment: Appointment) => {
+  return (appointment: IAppointment) => {
     // nothing to see here
   };
 }

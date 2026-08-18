@@ -10,14 +10,14 @@ import { promises as fs } from 'fs';
 import path from 'path';
 
 import {
-  Appointment,
+  IAppointment,
   AppointmentDateMap,
-  Staff,
-  Treatment,
+  IStaff,
+  ITreatment,
 } from '../../../shared/types';
 import { AuthUser, NewAuthUser } from '../auth';
 
-type JsonDataType = AuthUser | Appointment | Treatment | Staff;
+type JsonDataType = AuthUser | IAppointment | ITreatment | IStaff;
 
 const dbPath = 'db';
 export enum filenames {
@@ -105,8 +105,8 @@ async function updateItem<DataType extends JsonDataType>(
   }
 }
 
-export async function getAppointments(): Promise<Appointment[]> {
-  return getJSONfromFile<Appointment>(filenames.appointments);
+export async function getAppointments(): Promise<IAppointment[]> {
+  return getJSONfromFile<IAppointment>(filenames.appointments);
 }
 
 export async function getAppointmentsByMonthYear(
@@ -136,12 +136,12 @@ export async function getAppointmentsByMonthYear(
   return appointmentDateMap;
 }
 
-export async function getTreatments(): Promise<Treatment[]> {
-  return getJSONfromFile<Treatment>(filenames.treatments);
+export async function getTreatments(): Promise<ITreatment[]> {
+  return getJSONfromFile<ITreatment>(filenames.treatments);
 }
 
-export async function getStaff(): Promise<Staff[]> {
-  return getJSONfromFile<Staff>(filenames.staff);
+export async function getStaff(): Promise<IStaff[]> {
+  return getJSONfromFile<IStaff>(filenames.staff);
 }
 
 export function getUsers(): Promise<AuthUser[]> {
@@ -176,7 +176,7 @@ async function addUser(newUserData: NewAuthUser): Promise<AuthUser> {
 
 /* ****** Add new appoinment ***** */
 async function writeAppointments(
-  newAppointmentsArray: Appointment[],
+  newAppointmentsArray: IAppointment[],
 ): Promise<void> {
   await writeJSONToFile(filenames.appointments, newAppointmentsArray);
 }

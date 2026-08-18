@@ -1,4 +1,4 @@
-import type { Appointment } from "@shared/types";
+import type { IAppointment } from "@shared/types";
 
 import { axiosInstance, getJWTHeader } from "../../../axiosInstance";
 
@@ -15,7 +15,7 @@ import { useLoginData } from "@/auth/AuthContext";
 //   return data.appointments;
 // }
 
-export function useUserAppointments(): Appointment[] {
+export function useUserAppointments(): IAppointment[] {
   // TODO replace with React Query
   return [];
 }

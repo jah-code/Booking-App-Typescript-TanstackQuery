@@ -13,7 +13,7 @@ import dayjs from "dayjs";
 import { ImCancelCircle } from "react-icons/im";
 import { Link } from "react-router-dom";
 
-import type { Appointment } from "@shared/types";
+import type { IAppointment } from "@shared/types";
 
 import { useCancelAppointment } from "../appointments/hooks/useCancelAppointment";
 import { useUserAppointments } from "./hooks/useUserAppointments";
@@ -21,7 +21,7 @@ import { useUserAppointments } from "./hooks/useUserAppointments";
 import { useLoginData } from "@/auth/AuthContext";
 
 interface AppointmentsTableProps {
-  userAppointments: Appointment[];
+  userAppointments: IAppointment[];
 }
 
 function AppointmentsTable({ userAppointments }: AppointmentsTableProps) {

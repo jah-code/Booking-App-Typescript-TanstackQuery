@@ -1,14 +1,14 @@
 import dayjs from "dayjs";
 
-import type { Appointment, AppointmentDateMap } from "@shared/types";
+import type { IAppointment, AppointmentDateMap } from "@shared/types";
 
-export function appointmentInPast(appointmentData: Appointment): boolean {
+export function appointmentInPast(appointmentData: IAppointment): boolean {
   const now = dayjs();
   return dayjs(appointmentData.dateTime) < now;
 }
 
 export function getAppointmentColor(
-  appointmentData: Appointment,
+  appointmentData: IAppointment,
   userId: number | undefined,
 ): [string, string] {
   const taken = !!appointmentData.userId;
@@ -43,7 +43,7 @@ export function getAvailableAppointments(
   Object.keys(filteredAppointments).forEach((date) => {
     const dateNum = Number(date);
     filteredAppointments[dateNum] = filteredAppointments[dateNum].filter(
-      (appointment: Appointment) =>
+      (appointment: IAppointment) =>
         (!appointment.userId || appointment.userId === userId) &&
         !appointmentInPast(appointment),
     );

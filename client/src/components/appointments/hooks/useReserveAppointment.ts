@@ -1,4 +1,4 @@
-import { Appointment } from "@shared/types";
+import { IAppointment } from "@shared/types";
 
 import { useLoginData } from "@/auth/AuthContext";
 import { axiosInstance } from "@/axiosInstance";
@@ -24,7 +24,7 @@ export function useReserveAppointment() {
   const toast = useCustomToast();
 
   // TODO: replace with mutate function
-  return (appointment: Appointment) => {
+  return (appointment: IAppointment) => {
     // nothing to see here
   };
 }

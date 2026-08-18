@@ -1,12 +1,12 @@
-import type { Staff } from "@shared/types";
+import type { IStaff } from "@shared/types";
 
 export function filterByTreatment(
-  staff: Staff[],
-  treatmentName: string
-): Staff[] {
+  staff: IStaff[],
+  treatmentName: string,
+): IStaff[] {
   return staff.filter((person) =>
     person.treatmentNames
       .map((t) => t.toLowerCase())
-      .includes(treatmentName.toLowerCase())
+      .includes(treatmentName.toLowerCase()),
   );
 }

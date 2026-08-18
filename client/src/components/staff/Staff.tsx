@@ -1,6 +1,6 @@
 import { Text } from "@chakra-ui/react";
 
-import type { Staff as StaffType } from "@shared/types";
+import type { IStaff as StaffType } from "@shared/types";
 
 import { Card } from "@/components/common/Card";
 

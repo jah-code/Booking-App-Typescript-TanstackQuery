@@ -2,7 +2,7 @@
 /* eslint-disable max-lines-per-function */
 import dayjs from 'dayjs';
 
-import { Appointment } from '../../../shared/types';
+import { IAppointment } from '../../../shared/types';
 import db from '.';
 
 // utility function to make unpadded month/date numbers into padded
@@ -14,15 +14,15 @@ function padNum(num: number | string): string {
 function makeAppointment(
   treatmentName: string,
   dateTime: dayjs.Dayjs,
-  existingAppointmentsById: Record<number, Appointment>,
-): Appointment {
+  existingAppointmentsById: Record<number, IAppointment>,
+): IAppointment {
   const id = Number(dayjs(dateTime).unix());
 
   // if the appointment is filled, don't make the recurring appointment
   if (existingAppointmentsById[id]) return existingAppointmentsById[id];
 
   // otherwise, make the recurring appointment
-  const appointment: Appointment = {
+  const appointment: IAppointment = {
     id,
     dateTime: dateTime.toDate(),
     treatmentName,
@@ -48,7 +48,7 @@ export async function createAppointments(): Promise<void> {
     existingAppointmentsById[a.id] = a;
   });
 
-  const allAppointments: Appointment[] = [];
+  const allAppointments: IAppointment[] = [];
 
   // start with today
   const month = dayjs().month();

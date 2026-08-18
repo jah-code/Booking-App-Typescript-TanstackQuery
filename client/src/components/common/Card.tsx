@@ -9,7 +9,7 @@ import {
 } from "@chakra-ui/react";
 import { ReactNode } from "react";
 
-import type { Image as ImageType } from "@shared/types";
+import type { IImage as ImageType } from "@shared/types";
 
 import { baseImageUrl } from "@/axiosInstance/constants";
 

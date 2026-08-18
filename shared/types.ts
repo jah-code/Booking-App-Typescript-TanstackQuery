@@ -2,7 +2,7 @@ export interface Id {
   id: number;
 }
 
-export interface NewUser {
+export interface INewUser {
   email: string;
   name?: string;
   address?: string;
@@ -10,9 +10,9 @@ export interface NewUser {
   token?: string;
 }
 
-export type User = Id & NewUser;
+export type User = Id & INewUser;
 
-export interface Appointment extends Id {
+export interface IAppointment extends Id {
   dateTime: Date;
   // this should be a treatmentId, which would be reasonable if this were
   // a real db. For ease, I'm going to "cheat" and just give the name as
@@ -22,9 +22,9 @@ export interface Appointment extends Id {
   userId?: number;
 }
 
-export type AppointmentDateMap = Record<number, Appointment[]>;
+export type AppointmentDateMap = Record<number, IAppointment[]>;
 
-export interface Image {
+export interface IImage {
   fileName: string;
   authorName: string;
   authorLink: string;
@@ -32,15 +32,15 @@ export interface Image {
   platformLink: string;
 }
 
-export interface Treatment extends Id {
+export interface ITreatment extends Id {
   name: string;
   durationInMinutes: number;
-  image: Image;
+  image: IImage;
   description: string;
 }
 
-export interface Staff extends Id {
+export interface IStaff extends Id {
   name: string;
   treatmentNames: string[]; // in a more robust app, these might be treatment IDs
-  image: Image;
+  image: IImage;
 }

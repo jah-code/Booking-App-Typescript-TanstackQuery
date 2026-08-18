@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 
-import { Appointment } from '../../../shared/types';
+import { IAppointment } from '../../../shared/types';
 import db from '../db-func';
 
 // month and year are required arguments
@@ -25,7 +25,7 @@ export async function update(req: Request, res: Response): Promise<Response> {
   try {
     const { id } = req.params;
     const patch = req.body.data;
-    const updatedAppointment = await db.updateItem<Appointment>(
+    const updatedAppointment = await db.updateItem<IAppointment>(
       Number(id),
       db.filenames.appointments,
       patch,

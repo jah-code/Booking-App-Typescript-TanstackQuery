@@ -1,12 +1,9 @@
 import { Box, Heading, HStack } from "@chakra-ui/react";
-
-import { useTreatments } from "./hooks/useTreatments";
 import { Treatment } from "./Treatment";
+import { useTreatments } from "@/react-query/hooks/useTreatments";
 
 export function Treatments() {
-  // replace with data from React Query
   const treatments = useTreatments();
-  console.log("trearment", treatments);
 
   return (
     <Box>

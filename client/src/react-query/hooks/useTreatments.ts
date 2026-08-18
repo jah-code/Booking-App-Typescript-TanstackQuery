@@ -1,17 +1,15 @@
-import type { Treatment } from "@shared/types";
-
 import { axiosInstance } from "@/axiosInstance";
 import { queryKeys } from "@/react-query/constants";
+import type { ITreatment } from "@shared/types";
 import { useQuery } from "@tanstack/react-query";
 
-// Query function for useQuery
-async function getTreatments(): Promise<Treatment[]> {
+async function getTreatments(): Promise<ITreatment[]> {
   const { data } = await axiosInstance.get("/treatments");
   return data;
 }
 
-export function useTreatments(): Treatment[] {
-  const fallback: Treatment[] = [];
+export function useTreatments(): ITreatment[] {
+  const fallback: ITreatment[] = [];
 
   const { data = fallback } = useQuery({
     queryKey: [queryKeys.treatments],
