@@ -1,5 +1,5 @@
-import { useStaff } from "@/react-query/hooks/useStaff";
-import { useTreatments } from "@/react-query/hooks/useTreatments";
+import { useStaff } from "@/components/staff/hooks/useStaff";
+import { useTreatments } from "@/components/treatments/hooks/useTreatments";
 import { Box, Heading, HStack, Radio, RadioGroup } from "@chakra-ui/react";
 import { IStaff } from "@shared/types";
 import { Staff } from "./Staff";

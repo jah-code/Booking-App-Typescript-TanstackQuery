@@ -1,6 +1,6 @@
 import { Box, Heading, HStack } from "@chakra-ui/react";
 import { Treatment } from "./Treatment";
-import { useTreatments } from "@/react-query/hooks/useTreatments";
+import { useTreatments } from "@/components/treatments/hooks/useTreatments";
 
 export function Treatments() {
   const treatments = useTreatments();
