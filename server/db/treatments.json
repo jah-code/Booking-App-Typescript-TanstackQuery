@@ -2,6 +2,7 @@
   {
     "id": 1,
     "name": "Hair",
+    "cName": "hair",
     "durationInMinutes": 60,
     "image": {
       "fileName": "hair.jpg",
@@ -15,6 +16,7 @@
   {
     "id": 2,
     "name": "Eyebrows & Eyelashes",
+    "cName": "eyebrows",
     "durationInMinutes": 30,
     "image": {
       "fileName": "manicure.jpg",
@@ -28,6 +30,7 @@
   {
     "id": 3,
     "name": "Manicure & Pedicure",
+    "cName": "manicure",
     "durationInMinutes": 15,
     "image": {
       "fileName": "eyebrows.jpg",

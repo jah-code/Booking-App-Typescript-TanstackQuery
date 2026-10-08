@@ -1,11 +1,18 @@
-import dayjs from "dayjs";
-import { useEffect, useState } from "react";
-import { getMonthYearDetails, getNewMonthYear } from "./monthYear";
 import { useLoginData } from "@/auth/AuthContext";
 import { axiosInstance } from "@/axiosInstance";
 import { queryKeys } from "@/react-query/constants";
 import { AppointmentDateMap } from "@shared/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import dayjs from "dayjs";
+import { useCallback, useEffect, useState } from "react";
+import { getAvailableAppointments } from "../utils";
+import { getMonthYearDetails, getNewMonthYear } from "./monthYear";
+
+// for useQuery options
+const queryOptions = {
+  staleTime: 0,
+  gcTime: 300000, // 5mins
+};
 
 // for useQuery call
 async function getAppointments(
@@ -41,12 +48,20 @@ export function useAppointments() {
   /** ****************** END 1: monthYear state ************************* */
   /** ****************** START 2: filter appointments  ****************** */
   // State and functions for filtering appointments to show all or only available
-  const [showAll, setShowAll] = useState(false);
+  const [showAllAppointments, setShowAllAppointments] = useState(true);
 
   // We will need imported function getAvailableAppointments here
   // We need the user to pass to getAvailableAppointments so we can show
   //   appointments that the logged-in user has reserved (in white)
   const { userId } = useLoginData();
+
+  const selectShowAppointments = useCallback(
+    (data: AppointmentDateMap, showAllAppointments: boolean) => {
+      if (showAllAppointments) return data;
+      return getAvailableAppointments(data, userId);
+    },
+    [userId],
+  );
 
   /** ****************** END 2: filter appointments  ******************** */
   /** ****************** START 3: useQuery  ***************************** */
@@ -63,6 +78,7 @@ export function useAppointments() {
         nextMonthYear.year,
       ],
       queryFn: () => getAppointments(nextMonthYear.year, nextMonthYear.month),
+      ...queryOptions,
     });
   }, [queryClient, monthYear]);
 
@@ -76,9 +92,19 @@ export function useAppointments() {
   const { data: appointments = fallback } = useQuery({
     queryKey: [queryKeys.appointments, monthYear.month, monthYear.year],
     queryFn: () => getAppointments(monthYear.year, monthYear.month),
+    select: (data) => selectShowAppointments(data, showAllAppointments),
+    refetchOnWindowFocus: false,
+    refetchInterval: 60000,
+    ...queryOptions,
   });
 
   /** ****************** END 3: useQuery  ******************************* */
 
-  return { appointments, monthYear, updateMonthYear, showAll, setShowAll };
+  return {
+    appointments,
+    monthYear,
+    updateMonthYear,
+    showAll: showAllAppointments,
+    setShowAll: setShowAllAppointments,
+  };
 }

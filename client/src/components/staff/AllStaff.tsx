@@ -23,7 +23,7 @@ export function AllStaff() {
           <Heading size="md">Filter by treatment:</Heading>
           <Radio value="all">All</Radio>
           {treatments.map((t) => (
-            <Radio key={t.id} value={t.name}>
+            <Radio key={t.id} value={t.cName}>
               {t.name}
             </Radio>
           ))}

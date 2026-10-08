@@ -34,6 +34,7 @@ export interface IImage {
 
 export interface ITreatment extends Id {
   name: string;
+  cName: string;
   durationInMinutes: number;
   image: IImage;
   description: string;
